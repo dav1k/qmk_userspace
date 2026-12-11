@@ -21,12 +21,13 @@ enum preonic_layers {
 enum preonic_keycodes {
 	LOWER = SAFE_RANGE,
 	RAISE,
+	LCS,
 	FN1
 };
 
 #define DEFAULT PDF(_DEFAULT)
 #define GAME PDF(_GAME) 
-#define LWR_G LT(0, KC_1)
+#define LRALT LT(0, KC_1)
 
 /*	Keymap Layers
 		Base layers listed first
@@ -43,7 +44,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	|------+------+------+------+------+------|------+------+------+------+------+------|
 	| Shift|   Z  |   X  |   C  |   V  |   B  |   N  |   M  |   ,  |   .  |   /  |Enter |
 	|------+------+------+------+------+------+------+------+------+------+------+------|
-	|  Fn  | GUI  | MEH  | Alt  |Lower |    Space    |Raise | Left | Down |  Up  |Right |
+	|  Fn  | GUI  | MEH  | Alt  |Lower |    Space    |Raise | Left |  Up  | Down |Right |
 	`-----------------------------------------------------------------------------------'
 */
 	[_DEFAULT] = LAYOUT_preonic_grid(
@@ -51,7 +52,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 		KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_DEL,
 		KC_LCTL, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,
 		KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_ENT,
-		FN1,     KC_LGUI, KC_MEH,  KC_LALT, LOWER,   KC_SPC,  KC_SPC,  RAISE,   KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT
+		FN1,     KC_LGUI, KC_MEH,  KC_LALT, LOWER,   KC_SPC,  KC_SPC,  RAISE,   KC_LEFT, KC_UP,   KC_DOWN, KC_RGHT
 	),
 	
 /* Game
@@ -64,7 +65,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	|------+------+------+------+------+------|------+------+------+------+------+------|
 	| Shift|   Z  |   X  |   C  |   V  |   B  |   N  |   M  |   ,  |   .  |   /  |Enter |
 	|------+------+------+------+------+------+------+------+------+------+------+------|
-	|  Fn  |  XX  | MEH  | Alt  | LWR_G|    Space    |Raise | Left | Down |  Up  |Right |
+	|  Fn  |  XX  | MEH  | Alt  | LRALT|Space | LCS  |Raise | Left |  Up  | Down |Right |
 	`-----------------------------------------------------------------------------------'
 */
 	[_GAME] = LAYOUT_preonic_grid(
@@ -72,7 +73,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 		KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_DEL,
 		KC_LCTL, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,
 		KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_ENT,
-		FN1,     XXXXXXX, KC_MEH,  KC_LALT, LWR_G,   KC_SPC,  KC_SPC,  RAISE,   KC_LEFT, KC_UP,   KC_DOWN, KC_RGHT
+		FN1,     XXXXXXX, KC_MEH,  KC_LALT, LRALT,   KC_SPC,  LCS,     RAISE,   KC_LEFT, KC_UP,   KC_DOWN, KC_RGHT
 	),
 	
 /* Lower
@@ -193,13 +194,22 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 				update_tri_layer(_LOWER, _RAISE, _CHORD);
 			}
 			return false;
+		case LCS:
+			if (record->event.pressed) {
+				register_code(KC_LCTL);
+				register_code(KC_LSFT);
+			} else {
+				unregister_code(KC_LCTL);
+				unregister_code(KC_LSFT);
+			}
+			return false;
 		case FN1:
 			if (record->event.pressed) layer_on(_FUNC);
 			else layer_off(_FUNC);
 			return false;
-		case LWR_G:
+		case LRALT:
 			if (record->tap.count > 0) {
-				if (record->event.pressed) tap_code16(KC_C);
+				if (record->event.pressed) tap_code16(LSA(KC_C));
 			} else {
 				if (record->event.pressed) {
 					layer_on(_LOWER);
