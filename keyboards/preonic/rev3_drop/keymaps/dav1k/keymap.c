@@ -44,7 +44,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	|------+------+------+------+------+------|------+------+------+------+------+------|
 	| Shift|   Z  |   X  |   C  |   V  |   B  |   N  |   M  |   ,  |   .  |   /  |Enter |
 	|------+------+------+------+------+------+------+------+------+------+------+------|
-	|  Fn  | GUI  | MEH  | Alt  |Lower |    Space    |Raise | Left |  Up  | Down |Right |
+	|  FN1 | GUI  | MEH  | Alt  |Lower |    Space    |Raise | Left |  Up  | Down |Right |
 	`-----------------------------------------------------------------------------------'
 */
 	[_DEFAULT] = LAYOUT_preonic_grid(
@@ -65,7 +65,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	|------+------+------+------+------+------|------+------+------+------+------+------|
 	| Shift|   Z  |   X  |   C  |   V  |   B  |   N  |   M  |   ,  |   .  |   /  |Enter |
 	|------+------+------+------+------+------+------+------+------+------+------+------|
-	|  Fn  |  XX  | MEH  | Alt  | LRALT|Space | LCS  |Raise | Left |  Up  | Down |Right |
+	|  Fn  |  XX  | MEH  | Alt  |LRALT |Space | LCS  |Raise | Left |  Up  | Down |Right |
 	`-----------------------------------------------------------------------------------'
 */
 	[_GAME] = LAYOUT_preonic_grid(
@@ -82,7 +82,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	|------+------+------+------+------+------+------+------+------+------+------+------|
 	|      |      |      |   <  |   (  |      |      |   )  |   >  |      |      | Del  |
 	|------+------+------+------+------+-------------+------+------+------+------+------|
-	| Del  |      |      |      |   [  |   -  |   =  |   ]  |      |      |      |  |   |
+	| Del  |      |      |   -  |   [  |      |      |   ]  |   =  |      |      |  |   |
 	|------+------+------+------+------+------|------+------+------+------+------+------|
 	|      |      |      |      |      |      |      |      |      | Home | End  |      |
 	|------+------+------+------+------+------+------+------+------+------+------+------|
@@ -92,7 +92,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	[_LOWER] = LAYOUT_preonic_grid(
 		KC_TILD, KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC, KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, KC_BSPC,
 		_______, _______, _______, KC_LABK, KC_LPRN, _______, _______, KC_RPRN, KC_RABK, _______, _______, KC_DEL,
-		KC_DEL,  _______, _______, _______, KC_LBRC, KC_MINS, KC_EQL,  KC_RBRC, _______, _______, _______, KC_PIPE,
+		KC_DEL,  _______, _______, KC_MINS, KC_LBRC, _______, _______, KC_RBRC, KC_EQL,  _______, _______, KC_PIPE,
 		_______, _______, _______, _______, _______, _______, _______, _______, _______, KC_HOME, KC_END,  KC_ENT,
 		_______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______		
 	),
@@ -103,7 +103,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	|------+------+------+------+------+------+------+------+------+------+------+------|
 	|      |      |      |   <  |   (  |      |      |   )  |   >  |      |      | Del  |
 	|------+------+------+------+------+-------------+------+------+------+------+------|
-	| Del  |      |      |      |   {  |   _  |   +  |   }  |      |      |      |  \   |
+	| Del  |      |      |   _  |   {  |      |      |   }  |   +  |      |      |  \   |
 	|------+------+------+------+------+------|------+------+------+------+------+------|
 	|      |      |      |      |      |      |      |      |      | Pg Up| Pg Dn|      |
 	|------+------+------+------+------+------+------+------+------+------+------+------|
@@ -113,7 +113,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	[_RAISE] = LAYOUT_preonic_grid(
 		KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_BSPC,
 		_______, _______, _______, KC_LABK, KC_LPRN, _______, _______, KC_RPRN, KC_RABK, _______, _______, KC_DEL,
-		KC_DEL,  _______, _______, _______, KC_LCBR, KC_UNDS, KC_PLUS, KC_RCBR, _______, _______, _______, KC_BSLS,
+		KC_DEL,  _______, _______, KC_UNDS, KC_LCBR, _______, _______, KC_RCBR, KC_PLUS, _______, _______, KC_BSLS,
 		_______, _______, _______, _______, _______, _______, _______, _______, _______, KC_PGUP, KC_PGDN, _______,
 		_______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______		
 	),
@@ -173,9 +173,10 @@ void keyboard_post_init_user(void) {
 	layer_off(_FUNC);
 };
 
-// Process Custom Keycodes
+// Implement Custom Keycodes/Binds
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 	switch (keycode) {
+		// Layer Operations
 		case LOWER:
 			if (record->event.pressed) {
 				layer_on(_LOWER);
@@ -194,6 +195,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 				update_tri_layer(_LOWER, _RAISE, _CHORD);
 			}
 			return false;
+		case FN1:
+			if (record->event.pressed) layer_on(_FUNC);
+			else layer_off(_FUNC);
+			return false;
+		// Custom & Unique Keycodes
+		// Press Left Control + Left Shift 
 		case LCS:
 			if (record->event.pressed) {
 				register_code(KC_LCTL);
@@ -203,10 +210,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 				unregister_code(KC_LSFT);
 			}
 			return false;
-		case FN1:
-			if (record->event.pressed) layer_on(_FUNC);
-			else layer_off(_FUNC);
-			return false;
+		// Unique Tap-Hold Key
+		// Tap: Left-Shift-Alt-C
+		// Hold: Normal LOWER layer shift
 		case LRALT:
 			if (record->tap.count > 0) {
 				if (record->event.pressed) tap_code16(LSA(KC_C));
