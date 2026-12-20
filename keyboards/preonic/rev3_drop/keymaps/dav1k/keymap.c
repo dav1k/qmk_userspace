@@ -44,7 +44,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	|------+------+------+------+------+------|------+------+------+------+------+------|
 	| Shift|   Z  |   X  |   C  |   V  |   B  |   N  |   M  |   ,  |   .  |   /  |Enter |
 	|------+------+------+------+------+------+------+------+------+------+------+------|
-	|  Fn  | GUI  | MEH  | Alt  |Lower |    Space    |Raise | Left |  Up  | Down |Right |
+	|  FN1 | GUI  | MEH  | Alt  |Lower |    Space    |Raise | Left |  Up  | Down |Right |
 	`-----------------------------------------------------------------------------------'
 */
 	[_DEFAULT] = LAYOUT_preonic_grid(
@@ -65,7 +65,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	|------+------+------+------+------+------|------+------+------+------+------+------|
 	| Shift|   Z  |   X  |   C  |   V  |   B  |   N  |   M  |   ,  |   .  |   /  |Enter |
 	|------+------+------+------+------+------+------+------+------+------+------+------|
-	|  Fn  |  XX  | MEH  | Alt  | LRALT|Space | LCS  |Raise | Left |  Up  | Down |Right |
+	|  FN1 | GUI  | MEH  | Alt  |LRALT |Space | LCS  |Raise | Left |  Up  | Down |Right |
 	`-----------------------------------------------------------------------------------'
 */
 	[_GAME] = LAYOUT_preonic_grid(
@@ -173,9 +173,10 @@ void keyboard_post_init_user(void) {
 	layer_off(_FUNC);
 };
 
-// Process Custom Keycodes
+// Implement Custom Keycodes/Binds
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 	switch (keycode) {
+		// Layer Operations
 		case LOWER:
 			if (record->event.pressed) {
 				layer_on(_LOWER);
@@ -194,6 +195,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 				update_tri_layer(_LOWER, _RAISE, _CHORD);
 			}
 			return false;
+		case FN1:
+			if (record->event.pressed) layer_on(_FUNC);
+			else layer_off(_FUNC);
+			return false;
+		// Custom & Unique Keycodes
+		// Press Left Control + Left Shift
 		case LCS:
 			if (record->event.pressed) {
 				register_code(KC_LCTL);
@@ -203,10 +210,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 				unregister_code(KC_LSFT);
 			}
 			return false;
-		case FN1:
-			if (record->event.pressed) layer_on(_FUNC);
-			else layer_off(_FUNC);
-			return false;
+		// Unique Tap-Hold Key
+		// Tap: Left-Shift-Alt-C
+		// Hold: Normal 'LOWER' layer shift
 		case LRALT:
 			if (record->tap.count > 0) {
 				if (record->event.pressed) tap_code16(LSA(KC_C));
