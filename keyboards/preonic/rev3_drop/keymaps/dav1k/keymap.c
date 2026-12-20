@@ -143,7 +143,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	,-----------------------------------------------------------------------------------.
 	|      |  F1  |  F2  |  F3  |  F4  |  F5  |  F6  |  F7  |  F8  |  F9  |  F10 |  F11 |
 	|------+------+------+------+------+------+------+------+------+------+------+------|
-	|      | PgUp |  Up  | PgDn | Home |      |      |Insert| ScLK |Pause |      |  F12 |
+	|      | PgUp |  Up  | PgDn | Home |      |      |Insert| ScLK |Pause |PrScn |  F12 |
 	|------+------+------+------+------+-------------+------+------+------+------+------|
 	|      | Left | Down |Right | End  |      |      |      |      |      |      |      |
 	|------+------+------+------+------+------|------+------+------+------+------+------|
@@ -154,7 +154,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 */	
 	[_FUNC] = LAYOUT_preonic_grid(
 		_______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
-		_______, KC_PGUP, KC_UP,   KC_PGDN, KC_HOME, _______, _______, KC_INS,  KC_SCRL, KC_PAUS, _______, KC_F12,
+		_______, KC_PGUP, KC_UP,   KC_PGDN, KC_HOME, _______, _______, KC_INS,  KC_SCRL, KC_PAUS, KC_PSCR, KC_F12,
 		_______, KC_LEFT, KC_DOWN, KC_RIGHT,KC_END,  _______, _______, _______, _______, _______, _______, _______,
 		_______, _______, _______, _______, _______, _______, _______, KC_MUTE, KC_MSEL, KC_MSTP, KC_MPLY, _______,
 		_______, _______, _______, _______, _______, _______, _______, _______, KC_MNXT, KC_VOLU, KC_VOLD, KC_MPLY	
